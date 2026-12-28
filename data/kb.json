@@ -1,0 +1,383 @@
+{
+ "symptoms": [
+  {
+   "id": "rings",
+   "name": "同心轮纹",
+   "note": "病斑上出现同心轮纹，多见于下部老叶"
+  },
+  {
+   "id": "lower_leaves",
+   "name": "下部叶片先发病",
+   "note": "病害自植株下部老叶开始"
+  },
+  {
+   "id": "yellow_halo",
+   "name": "黄色晕圈",
+   "note": "病斑周围环绕黄色晕圈"
+  },
+  {
+   "id": "water_soaked",
+   "name": "水渍状病斑",
+   "note": "病斑呈水渍状、边缘不清"
+  },
+  {
+   "id": "fast_spread",
+   "name": "病斑扩展快",
+   "note": "数日内快速扩展并连片"
+  },
+  {
+   "id": "white_growth",
+   "name": "白色霉状物",
+   "note": "病部表面出现白色霉状物"
+  },
+  {
+   "id": "humid",
+   "name": "田间高湿",
+   "note": "近期连续阴雨、田间湿度高"
+  },
+  {
+   "id": "tiny_black",
+   "name": "细小黑斑",
+   "note": "叶面密生细小黑色斑点"
+  },
+  {
+   "id": "wilt_one_side",
+   "name": "单侧萎蔫",
+   "note": "植株一侧或单枝先萎蔫"
+  },
+  {
+   "id": "vascular_brown",
+   "name": "维管束褐变",
+   "note": "茎基部剖开维管束呈褐色"
+  },
+  {
+   "id": "no_spot",
+   "name": "叶片无病斑",
+   "note": "叶片表面无肉眼可见病斑"
+  },
+  {
+   "id": "stem_necrosis",
+   "name": "茎部坏死",
+   "note": "茎部出现褐色坏死段"
+  }
+ ],
+ "diseases": [
+  {
+   "id": "early_blight",
+   "name": "早疫病",
+   "advice": "记录病斑轮纹与叶位，摘除重病叶并通风降湿，送农技人员复核；本系统不提供用药处方。"
+  },
+  {
+   "id": "late_blight",
+   "name": "晚疫病",
+   "advice": "立即隔离可疑病株、控制棚内湿度并限制人员串棚，当日联系农技人员现场确认；本系统不提供用药处方。"
+  },
+  {
+   "id": "bacterial_spot",
+   "name": "细菌性斑点病",
+   "advice": "避免叶面喷淋与带水作业，记录病斑分布，采样送检确认病原；本系统不提供用药处方。"
+  },
+  {
+   "id": "fusarium_wilt",
+   "name": "枯萎病",
+   "advice": "标记并拔除可疑病株，保留茎基部样本供剖检，轮作与土壤处理请遵当地农技意见；本系统不提供用药处方。"
+  }
+ ],
+ "rules": [
+  {
+   "id": "R1",
+   "all": [
+    "rings",
+    "lower_leaves"
+   ],
+   "any": [],
+   "conclusion": "early_blight",
+   "weight": 5,
+   "text": "同心轮纹且下部叶片先发病 ⇒ 早疫病候选",
+   "src": "S45"
+  },
+  {
+   "id": "R2",
+   "all": [
+    "rings",
+    "yellow_halo"
+   ],
+   "any": [],
+   "conclusion": "early_blight",
+   "weight": 3,
+   "text": "同心轮纹且病斑有黄色晕圈 ⇒ 早疫病候选",
+   "src": "S45"
+  },
+  {
+   "id": "R3",
+   "all": [
+    "water_soaked",
+    "fast_spread"
+   ],
+   "any": [],
+   "conclusion": "late_blight",
+   "weight": 6,
+   "text": "水渍状病斑且扩展迅速 ⇒ 晚疫病候选",
+   "src": "S45"
+  },
+  {
+   "id": "R4",
+   "all": [
+    "white_growth",
+    "humid"
+   ],
+   "any": [],
+   "conclusion": "late_blight",
+   "weight": 5,
+   "text": "病部白色霉状物且田间高湿 ⇒ 晚疫病候选",
+   "src": "S45"
+  },
+  {
+   "id": "R5",
+   "all": [
+    "tiny_black",
+    "water_soaked"
+   ],
+   "any": [],
+   "conclusion": "bacterial_spot",
+   "weight": 5,
+   "text": "细小黑斑且水渍状 ⇒ 细菌性斑点病候选",
+   "src": "S45"
+  },
+  {
+   "id": "R6",
+   "all": [
+    "wilt_one_side",
+    "vascular_brown"
+   ],
+   "any": [],
+   "conclusion": "fusarium_wilt",
+   "weight": 6,
+   "text": "单侧萎蔫且维管束褐变 ⇒ 枯萎病候选",
+   "src": "S45"
+  },
+  {
+   "id": "R7",
+   "all": [
+    "wilt_one_side",
+    "no_spot"
+   ],
+   "any": [],
+   "conclusion": "fusarium_wilt",
+   "weight": 4,
+   "text": "单侧萎蔫且叶片无病斑 ⇒ 枯萎病候选",
+   "src": "S45"
+  }
+ ],
+ "prior": [
+  0.25,
+  0.25,
+  0.25,
+  0.25
+ ],
+ "nb_p": {
+  "rings": {
+   "early_blight": 0.85,
+   "late_blight": 0.1,
+   "bacterial_spot": 0.08,
+   "fusarium_wilt": 0.05
+  },
+  "lower_leaves": {
+   "early_blight": 0.7,
+   "late_blight": 0.3,
+   "bacterial_spot": 0.15,
+   "fusarium_wilt": 0.1
+  },
+  "yellow_halo": {
+   "early_blight": 0.75,
+   "late_blight": 0.25,
+   "bacterial_spot": 0.3,
+   "fusarium_wilt": 0.08
+  },
+  "water_soaked": {
+   "early_blight": 0.25,
+   "late_blight": 0.8,
+   "bacterial_spot": 0.72,
+   "fusarium_wilt": 0.1
+  },
+  "fast_spread": {
+   "early_blight": 0.2,
+   "late_blight": 0.85,
+   "bacterial_spot": 0.4,
+   "fusarium_wilt": 0.15
+  },
+  "white_growth": {
+   "early_blight": 0.1,
+   "late_blight": 0.82,
+   "bacterial_spot": 0.05,
+   "fusarium_wilt": 0.05
+  },
+  "humid": {
+   "early_blight": 0.45,
+   "late_blight": 0.7,
+   "bacterial_spot": 0.55,
+   "fusarium_wilt": 0.3
+  },
+  "tiny_black": {
+   "early_blight": 0.15,
+   "late_blight": 0.2,
+   "bacterial_spot": 0.78,
+   "fusarium_wilt": 0.06
+  },
+  "wilt_one_side": {
+   "early_blight": 0.05,
+   "late_blight": 0.1,
+   "bacterial_spot": 0.05,
+   "fusarium_wilt": 0.88
+  },
+  "vascular_brown": {
+   "early_blight": 0.08,
+   "late_blight": 0.12,
+   "bacterial_spot": 0.05,
+   "fusarium_wilt": 0.8
+  },
+  "no_spot": {
+   "early_blight": 0.05,
+   "late_blight": 0.05,
+   "bacterial_spot": 0.05,
+   "fusarium_wilt": 0.55
+  },
+  "stem_necrosis": {
+   "early_blight": 0.4,
+   "late_blight": 0.35,
+   "bacterial_spot": 0.2,
+   "fusarium_wilt": 0.3
+  }
+ },
+ "ds_q": {
+  "rings": 0.8,
+  "lower_leaves": 0.55,
+  "yellow_halo": 0.6,
+  "water_soaked": 0.6,
+  "fast_spread": 0.65,
+  "white_growth": 0.8,
+  "humid": 0.4,
+  "tiny_black": 0.7,
+  "wilt_one_side": 0.8,
+  "vascular_brown": 0.75,
+  "no_spot": 0.55,
+  "stem_necrosis": 0.35
+ },
+ "fusion": {
+  "rule": 0.05,
+  "nb": 0.6,
+  "ds": 0.35,
+  "rule_full_credit": true
+ },
+ "edges": [
+  {
+   "from": "rings",
+   "to": "early_blight",
+   "rel": "提示",
+   "src": "S45"
+  },
+  {
+   "from": "lower_leaves",
+   "to": "early_blight",
+   "rel": "提示",
+   "src": "S45"
+  },
+  {
+   "from": "yellow_halo",
+   "to": "early_blight",
+   "rel": "提示",
+   "src": "S45"
+  },
+  {
+   "from": "water_soaked",
+   "to": "late_blight",
+   "rel": "提示",
+   "src": "S45"
+  },
+  {
+   "from": "water_soaked",
+   "to": "bacterial_spot",
+   "rel": "提示",
+   "src": "S45"
+  },
+  {
+   "from": "fast_spread",
+   "to": "late_blight",
+   "rel": "提示",
+   "src": "S45"
+  },
+  {
+   "from": "white_growth",
+   "to": "late_blight",
+   "rel": "提示",
+   "src": "S45"
+  },
+  {
+   "from": "humid",
+   "to": "early_blight",
+   "rel": "提示",
+   "src": "S45"
+  },
+  {
+   "from": "humid",
+   "to": "late_blight",
+   "rel": "提示",
+   "src": "S45"
+  },
+  {
+   "from": "humid",
+   "to": "bacterial_spot",
+   "rel": "提示",
+   "src": "S45"
+  },
+  {
+   "from": "tiny_black",
+   "to": "bacterial_spot",
+   "rel": "提示",
+   "src": "S45"
+  },
+  {
+   "from": "wilt_one_side",
+   "to": "fusarium_wilt",
+   "rel": "提示",
+   "src": "S45"
+  },
+  {
+   "from": "vascular_brown",
+   "to": "fusarium_wilt",
+   "rel": "提示",
+   "src": "S45"
+  },
+  {
+   "from": "no_spot",
+   "to": "fusarium_wilt",
+   "rel": "提示",
+   "src": "S45"
+  },
+  {
+   "from": "early_blight",
+   "to": "early_blight_advice",
+   "rel": "建议",
+   "src": "S45"
+  },
+  {
+   "from": "late_blight",
+   "to": "late_blight_advice",
+   "rel": "建议",
+   "src": "S45"
+  },
+  {
+   "from": "bacterial_spot",
+   "to": "bacterial_spot_advice",
+   "rel": "建议",
+   "src": "S45"
+  },
+  {
+   "from": "fusarium_wilt",
+   "to": "fusarium_wilt_advice",
+   "rel": "建议",
+   "src": "S45"
+  }
+ ],
+ "score_note": "教学排序分 S(d)=Σ命中规则权重+3×命中规则数，用于排序，不是概率或置信度"
+}

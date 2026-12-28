@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EviTrust · 证据一致性可信推理系统</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="top">
+  <h1>EviTrust · 证据一致性可信推理系统</h1>
+  <p>约束—校准—校验：农业病害诊断中可追溯、可量化、可拒识的推理与问答</p>
+  <div class="badges" id="badges"></div>
+</header>
+
+<nav class="tabs" id="tabs">
+  <button data-tab="infer" class="on">知识推理台</button>
+  <button data-tab="search">图谱检索台</button>
+  <button data-tab="vision">视觉校准台</button>
+  <button data-tab="qa">粤语问答台</button>
+  <button data-tab="tables">实验记录</button>
+</nav>
+
+<main>
+  <!-- ================= 1. 知识推理台 ================= -->
+  <section class="tab on" id="tab-infer">
+    <div class="grid g-2">
+      <div class="stack">
+        <div class="card">
+          <h2>观察输入（三态）</h2>
+          <div class="sub">阳性 = 明确观察到；阴性 = 明确未观察到；未记录 = 未知（不视为阴性）</div>
+          <table class="tri" id="triTable"></table>
+          <div class="row" style="margin-top:12px">
+            <button class="btn" id="btnInfer">开始推理</button>
+            <button class="btn ghost" id="btnClear">清空</button>
+          </div>
+          <div class="chips" id="presets" style="margin-top:10px"></div>
+        </div>
+        <div class="card">
+          <h2>规则库（7 条）</h2>
+          <div class="sub">教学排序分 S(d) = 命中规则权重之和 + 3 × 命中规则数</div>
+          <div id="ruleList"></div>
+        </div>
+      </div>
+      <div class="stack" id="inferOut">
+        <div class="card"><p class="msg">点击“开始推理”，或先选一个示例病例。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 2. 图谱检索台 ================= -->
+  <section class="tab" id="tab-search">
+    <div class="grid g-2">
+      <div class="card">
+        <h2>检索条件</h2>
+        <div class="sub">沿 作物→病害→建议 展开；进入病害时须通过“必要观察未支持”检查</div>
+        <div class="stack">
+          <label class="field">作物
+            <select id="selCrop"></select>
+          </label>
+          <div>
+            <div class="sub" style="margin:0 0 6px">已观察症状（勾选）</div>
+            <div id="symptomPicker" class="chips"></div>
+          </div>
+          <div class="row">
+            <label class="field">搜索策略
+              <select id="selMethod"></select>
+            </label>
+            <label class="field">剪枝
+              <select id="selPrune">
+                <option value="none">不剪枝</option>
+                <option value="permanent">永久剪枝</option>
+                <option value="recoverable">可恢复剪枝</option>
+              </select>
+            </label>
+            <label class="field">预算（展开上限）
+              <input type="range" id="rngBudget" min="1" max="12" value="5" style="width:120px">
+              <span id="lblBudget" class="msg">5</span>
+            </label>
+          </div>
+          <div class="row">
+            <button class="btn" id="btnSearch">运行检索</button>
+            <button class="btn ghost" id="btnBatch">同题库方法对比</button>
+          </div>
+        </div>
+        <p class="hint">题库由图谱自动生成：可答题为“作物 + 该病害的全部症状”，不支持题为跨作物症状组合。</p>
+      </div>
+      <div class="stack" id="searchOut">
+        <div class="card"><p class="msg">选择作物与症状后运行检索，可观察展开顺序、剪枝原因与边检查次数。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 3. 视觉校准台 ================= -->
+  <section class="tab" id="tab-vision">
+    <div class="grid g-2b">
+      <div class="card">
+        <h2>支持集与清晰度权重（条件 C：4 张清晰图 + 1 张失焦图）</h2>
+        <div class="sub">演示用合成特征（32 维单位向量）；权重按整图清晰度归一化</div>
+        <div class="table-wrap" id="supportTable"></div>
+        <p class="hint">清晰度衡量整图边缘强度，无法区分病斑边缘、叶脉与背景纹理——这是论文 4.4 节所述“按整图清晰度加权反降”的机制来源。</p>
+      </div>
+      <div class="card">
+        <h2>同一查询在 3 种支持集 × 4 种处理下的判定</h2>
+        <div class="row" style="margin-bottom:10px">
+          <label class="field">查询样本
+            <select id="selQuery"></select>
+          </label>
+        </div>
+        <div class="table-wrap" id="visionTable"></div>
+        <p class="hint">n_eff 为有效样本数 = (Σw)²/Σw²；先验占比 = 1/(n_eff+1)，1-shot 为 1/2、等权 5-shot 为 1/6。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 4. 粤语问答台 ================= -->
+  <section class="tab" id="tab-qa">
+    <div class="grid g-2">
+      <div class="stack">
+        <div class="card">
+          <h2>提问</h2>
+          <div class="sub">可输入粤语口语或书面中文；系统做繁简归一与粤语词表映射</div>
+          <textarea id="txtQuestion" placeholder="例如：番薯儲藏放幾多度先啱？"></textarea>
+          <div class="chips" id="qaSamples" style="margin-top:10px"></div>
+          <div class="row" style="margin-top:12px">
+            <label class="field">观测模式
+              <select id="selTamper">
+                <option value="">正常生成</option>
+                <option value="number">把首个数改成错误值</option>
+                <option value="season">把季节改错</option>
+                <option value="cite">伪造引用编号</option>
+              </select>
+            </label>
+            <button class="btn" id="btnAsk">提问</button>
+          </div>
+        </div>
+        <div class="card">
+          <h2>语料片段（<span id="segCount"></span> 段）</h2>
+          <div class="sub">每段带来源编号、作物、季节、阶段与地区；检索与校验均以此为准</div>
+          <div id="segList" style="max-height:320px;overflow:auto"></div>
+        </div>
+      </div>
+      <div class="stack" id="qaOut">
+        <div class="card"><p class="msg">输入问题或点一个示例问题。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 5. 实验记录 ================= -->
+  <section class="tab" id="tab-tables">
+    <div class="card" style="margin-bottom:16px">
+      <h2>说明</h2>
+      <div class="sub" id="tableNote"></div>
+    </div>
+    <div class="stack" id="tablesOut"></div>
+    <div class="card" style="margin-top:16px">
+      <h2>现场机制自检（本机重算）</h2>
+      <div class="sub">对应本仓库的精简实现，用于核对机制方向，不用于与上表逐位比较</div>
+      <div class="table-wrap" id="mechOut"></div>
+    </div>
+  </section>
+</main>
+
+<p class="foot">EviTrust 课程项目原型 · 仅用于教学与研究，不构成植保诊断或用药建议</p>
+<script src="/app.js"></script>
+</body>
+</html>

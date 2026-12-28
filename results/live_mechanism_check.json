@@ -1,0 +1,28 @@
+{
+ "coverage": {
+  "n": 800,
+  "rule_coverage_pct": 78.62,
+  "ds_discounted_coverage_pct": 100.0,
+  "ds_undiscounted_coverage_pct": 32.38,
+  "mean_rule_rounds": 1.79,
+  "mean_checks_scan": 12.5,
+  "mean_checks_agenda": 3.36
+ },
+ "scaling": {
+  "rows": [
+   {
+    "rules": 7,
+    "scan_checks": 12.5,
+    "agenda_checks": 3.36
+   },
+   {
+    "rules": 280,
+    "scan_checks": 500.15,
+    "agenda_checks": 134.5
+   }
+  ],
+  "reduction_pct_small": 73.12,
+  "reduction_pct_large": 73.11,
+  "note": "检查次数口径：扫描式=规则数×轮数；议程式=进入议程的规则数（每例计一次）"
+ }
+}
